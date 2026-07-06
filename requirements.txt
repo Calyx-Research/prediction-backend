@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pandas
+numpy
+SQLAlchemy
+PyMySQL
+python-dotenv
+xgboost
+hmmlearn
+arch
+requests
+pdfplumber

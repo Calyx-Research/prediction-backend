@@ -1,0 +1,40 @@
+name: Daily NGX Quant Pipeline
+
+on:
+  # Schedule it to run automatically
+  schedule:
+    # Note: GitHub uses UTC time. 
+    # 17:00 WAT (West Africa Time) = 16:00 UTC.
+    # The cron syntax below means: 16:00 UTC, Monday through Friday.
+    - cron: '0 16 * * 1-5' 
+  
+  # This line allows you to click a button in GitHub to run it manually anytime!
+  workflow_dispatch: 
+
+jobs:
+  run-models:
+    runs-on: ubuntu-latest # This gives you a free Linux machine with 7GB RAM
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10' # Change this if you are using a different version
+          cache: 'pip' # Speeds up daily runs by caching your ML libraries
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Execute Quant Pipeline
+        # This securely injects the secrets you saved in Step 3
+        env: 
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+        # Assuming your main script is named main.py. Change if different.
+        run: python main.py

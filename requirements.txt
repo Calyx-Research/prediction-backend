@@ -10,3 +10,6 @@ hmmlearn
 arch
 requests
 pdfplumber
+curl-cffi
+selenium
+webdriver-manager

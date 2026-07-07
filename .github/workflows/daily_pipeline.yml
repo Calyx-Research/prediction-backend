@@ -6,7 +6,7 @@ on:
     # Note: GitHub uses UTC time. 
     # 17:00 WAT (West Africa Time) = 16:00 UTC.
     # The cron syntax below means: 16:00 UTC, Monday through Friday.
-    - cron: '0 16 * * 1-5' 
+    - cron: '30 15 * * 1-5' 
   
   # This line allows you to click a button in GitHub to run it manually anytime!
   workflow_dispatch: 
